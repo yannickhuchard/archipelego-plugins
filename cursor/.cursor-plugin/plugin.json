@@ -1,0 +1,33 @@
+{
+  "name": "archipelego",
+  "displayName": "Archipelego",
+  "version": "1.0.0",
+  "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard, from the agent chat.",
+  "author": {
+    "name": "Yannick Huchard",
+    "email": "contact@archipelego.app"
+  },
+  "publisher": "archipelego",
+  "homepage": "https://archipelego.app",
+  "repository": "https://github.com/yannickhuchard/archipelego-plugins",
+  "license": "MIT",
+  "logo": "assets/logo.png",
+  "keywords": [
+    "architecture",
+    "whiteboard",
+    "diagrams",
+    "workshop",
+    "c4",
+    "mcp apps",
+    "mcp"
+  ],
+  "category": "integrations",
+  "tags": [
+    "architecture",
+    "diagrams",
+    "whiteboard",
+    "mcp"
+  ],
+  "skills": "./skills/",
+  "mcpServers": "./mcp.json"
+}

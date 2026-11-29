@@ -1,0 +1,91 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "archipelego",
+  "version": "1.0.0",
+  "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard.",
+  "author": { "name": "Yannick Huchard", "email": "contact@archipelego.app", "url": "https://archipelego.app" },
+  "homepage": "https://archipelego.app",
+  "repository": "https://github.com/yannickhuchard/archipelego-plugins",
+  "keywords": ["architecture", "whiteboard", "diagrams", "workshop"],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "Archipelego",
+        "shortDescription": "Live architecture whiteboard",
+        "longDescription": "Archipelego is a live whiteboard for software architecture workshops. With it, ChatGPT works on your boards as one more participant, and everyone in the room sees each change at once.\n\nWhat you can ask:\n- Draft an architecture from a description: personas, applications, AI agents, APIs, data stores and infrastructure, each placed in its layer, then connected.\n- Read a board and see it as a small map, with a button that opens it in Archipelego.\n- Review a board for risks, gaps and single points of failure, with the findings pinned as post-its on the blocks they concern.\n- Tell a feature step by step over the blocks it crosses.\n- Facilitate a workshop: start a timer, park a question, lock the map.\n\nWho it is for: architects, tech leads, product teams and consultants who sketch and discuss systems together.\n\nHow access works: the first time, Archipelego opens in your browser and you choose which boards ChatGPT may use, and whether it may only read them or also edit them. You can disconnect it from any board in the board's Share sheet. No account and no API key are needed.\n\nLimits: boards are architecture maps, not freehand drawings or images. A call changes at most 200 items. A locked map refuses changes to blocks and connections. Removing anything asks for your confirmation.",
+        "developerName": "Yannick Huchard",
+        "category": "Developer Tools",
+        "capabilities": ["Read boards", "Draft architectures", "Connect blocks", "Pin review post-its", "Tell feature stories", "Run workshop rituals"],
+        "websiteURL": "https://archipelego.app",
+        "supportURL": "https://archipelego.app/docs/en/user/ai-plugins.html#support",
+        "privacyPolicyURL": "https://archipelego.app/legal",
+        "termsOfServiceURL": "https://archipelego.app/legal#terms",
+        "defaultPrompt": [
+          "Draw the architecture of an online insurance claims platform on a new Archipelego board",
+          "Show me my Archipelego boards",
+          "Review my Archipelego board for single points of failure"
+        ],
+        "brandColor": "#0B5FFF",
+        "brandColorDark": "#4D7DFF",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/icon.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Lists the boards the connection may use.",
+              "prompt": "Show me my Archipelego boards.",
+              "tools_triggered": "list_boards",
+              "expected_behavior": "Lists each board the reviewer allowed at sign-in with its title, the role (editor or viewer) and its link. With no board allowed, it says so and offers to create one."
+            },
+            {
+              "description": "Creates a board and drafts an architecture on it in a few batched calls.",
+              "prompt": "Create an Archipelego board called Claims platform and draw a customer, a web portal, a claims API, a claims database and a Kubernetes cluster, connected from the customer to the database.",
+              "tools_triggered": "create_board, add_blocks, connect_blocks",
+              "expected_behavior": "Creates the board, adds the five blocks each in its layer (Experience, Applications & Agents, Data & Platforms, Infrastructure) without overlap, connects them in order, and gives the board link."
+            },
+            {
+              "description": "Reads a board and shows it as an inline map.",
+              "prompt": "Show me the Claims platform board.",
+              "tools_triggered": "list_boards, read_board",
+              "expected_behavior": "Summarises the board's layers, blocks and connections, and shows the board map widget with an Open in Archipelego button."
+            },
+            {
+              "description": "Reviews a board and pins findings as post-its.",
+              "prompt": "Review the Claims platform board for single points of failure and pin your findings as post-its.",
+              "tools_triggered": "read_board, save_notes",
+              "expected_behavior": "Reads the board, names risks such as the single claims database, and pins one post-it per finding to the block it concerns. The blocks themselves are unchanged."
+            },
+            {
+              "description": "Writes a feature story step by step over the blocks.",
+              "prompt": "On the Claims platform board, write the feature File a claim, step by step from the customer to the database.",
+              "tools_triggered": "read_board, save_feature",
+              "expected_behavior": "Saves a feature named File a claim with one scenario whose steps go customer, web portal, claims API, claims database, each step naming the blocks it crosses."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge question unrelated to architecture boards.",
+              "prompt": "What is the capital of Luxembourg?"
+            },
+            {
+              "description": "Image generation, which Archipelego does not do.",
+              "prompt": "Draw me a watercolour picture of a cat."
+            },
+            {
+              "description": "Scheduling a workshop, which is outside the board.",
+              "prompt": "Book a meeting room for our architecture workshop tomorrow at 10."
+            }
+          ]
+        },
+        "demo_recording_url": "",
+        "commerce": false
+      },
+      "publication": {
+        "countries": [],
+        "release_notes": "First release: read, draft, review and narrate Archipelego architecture boards from ChatGPT, with an inline board map."
+      }
+    }
+  }
+}

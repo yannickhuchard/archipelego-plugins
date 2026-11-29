@@ -1,0 +1,15 @@
+{
+  "name": "archipelego",
+  "owner": { "name": "Yannick Huchard", "email": "contact@archipelego.app" },
+  "metadata": { "description": "Archipelego, the live architecture whiteboard, for Claude Code, Claude Cowork and claude.ai." },
+  "plugins": [
+    {
+      "name": "archipelego",
+      "source": "./claude",
+      "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard.",
+      "version": "1.0.0",
+      "category": "design",
+      "homepage": "https://archipelego.app"
+    }
+  ]
+}

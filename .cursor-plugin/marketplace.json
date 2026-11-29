@@ -1,0 +1,14 @@
+{
+  "name": "archipelego",
+  "owner": { "name": "Yannick Huchard", "email": "contact@archipelego.app" },
+  "metadata": { "description": "Archipelego, the live architecture whiteboard, for Cursor." },
+  "plugins": [
+    {
+      "name": "archipelego",
+      "source": "./cursor",
+      "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard.",
+      "category": "integrations",
+      "tags": ["architecture", "diagrams", "whiteboard", "mcp"]
+    }
+  ]
+}
