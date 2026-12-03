@@ -1,6 +1,6 @@
 ---
 name: archipelego
-description: Draw, review and narrate software architectures on a live Archipelego whiteboard (archipelego.app) through its MCP tools. Use when the user asks to sketch, map, diagram or review an architecture on Archipelego, to add blocks, connections, post-its or feature stories to a board, or to facilitate an architecture workshop (timer, parked questions, lock).
+description: Draw, review and narrate software architectures on a live Archipelego whiteboard (archipelego.app) through its MCP tools. Use when the user asks to sketch, map, diagram or review an architecture on Archipelego, to add blocks, connections, post-its or feature stories to a board, to facilitate an architecture workshop (timer, parked questions, lock), to turn a board into build instructions for an AI coding agent (Claude Code, Codex, Gemini CLI, Grok), or to keep the architecture in a Git repository as code (FINOS CALM, C4, ArchiMate) and read it back.
 ---
 
 # Working on an Archipelego board
@@ -16,7 +16,9 @@ The `archipelego` MCP server provides the tools. The first call opens an Archipe
 3. **Place blocks by kind.** Personas and channels go to layer 1, applications, agents and APIs to layer 2, data and AI platforms to layer 3, infrastructure to layer 4. Use `list_block_kinds` when unsure. Group related blocks with a `capability` or `zone` block as `parent`.
 4. **Explain while pointing.** Use `point_at` with the blocks you are talking about, so the room sees what you mean.
 5. **Review with post-its.** Pin findings with `save_notes` to the block or connection they concern, rather than changing the map unasked.
-6. **Respect the room.** A locked map refuses structural changes; post-its and parked questions stay open. `remove_items` asks the person to confirm. Ask before removing anything the user did not name.
+6. **Hand the build to a coding agent.** When the user wants to build what a board shows, call `plan_build` (read-only) with their choices: agent, cloud (`auto` detects it from the blocks’ technologies), IaC language, environments, detail. It returns a build pack: `AGENTS.md`, a build plan in dependency order, infrastructure as code in the target’s native language, data, security, CI/CD, observability and open questions with defaults. Write the files into the user’s repository only when they ask, then follow its `AGENTS.md` step by step. Show the open questions to the user; the board itself is not changed.
+7. **Keep the architecture as code.** When the user wants the board in their repository, call `export_architecture` (read-only): it returns a FINOS CALM 1.3 architecture (`architecture/<name>.calm.json`) and its layout view, and on request a C4 model (Structurizr DSL) and an ArchiMate file, each with its repository path, validated. Write and commit them with your own access to the repository, only when the user asks. To bring a file from the repository back onto a board, read it yourself and call `import_architecture` with `dry_run` first, show the user the changes, then import; without a board it creates one. Archipelego never reads the repository and never holds Git credentials.
+8. **Respect the room.** A locked map refuses structural changes; post-its and parked questions stay open. `remove_items` asks the person to confirm. Ask before removing anything the user did not name.
 
 ## Safety
 

@@ -3,7 +3,7 @@
 [Archipelego](https://archipelego.app) is a live whiteboard for software architecture workshops. With this plugin, Cursor's agent can map the architecture of the code you are working on onto a board, connect the blocks, pin review comments as post-its and tell a feature story step by step, while your team watches the board update live.
 
 The plugin contains:
-- the remote MCP server `https://archipelego.app/mcp` (14 tools, 4 prompts, an inline board map);
+- the remote MCP server `https://archipelego.app/mcp` (17 tools, 4 prompts, an inline board map), including `plan_build`, which turns a board into a build pack for AI coding agents, and `export_architecture` / `import_architecture`, which keep the architecture in Git as FINOS CALM (with C4 and ArchiMate exports);
 - the `archipelego` skill, which teaches the agent how to build a board in a few batched calls.
 
 ## Install

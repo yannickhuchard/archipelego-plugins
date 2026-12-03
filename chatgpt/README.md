@@ -1,6 +1,6 @@
 # Archipelego for ChatGPT
 
-[Archipelego](https://archipelego.app) is a live whiteboard for software architecture workshops. This folder is the ChatGPT plugin package: once installed, ChatGPT can draft an architecture on a board, show the board as an inline map, review it with post-its and tell a feature story step by step, while the people in the room see each change live.
+[Archipelego](https://archipelego.app) is a live whiteboard for software architecture workshops. This folder is the ChatGPT plugin package: once installed, ChatGPT can draft an architecture on a board, show the board as an inline map, review it with post-its, tell a feature story step by step, turn the board into a build pack for AI coding agents such as Codex (`plan_build`), and keep the architecture in Git as FINOS CALM, read back onto a board (`export_architecture`, `import_architecture`), while the people in the room see each change live.
 
 Contents of the package (built into `plugins/dist/archipelego-chatgpt-<version>.zip` by `node plugins/tools/build.mjs`):
 - `plugin.json`: the listing, the review test cases and the release notes;
