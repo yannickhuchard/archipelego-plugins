@@ -21,7 +21,7 @@ This repository, `yannickhuchard/archipelego-plugins`, is a marketplace too: `.c
 | claude.ai, Claude Desktop | Settings → Connectors → Archipelego (or add a custom connector with `https://archipelego.app/mcp`) |
 | ChatGPT | Plugins → Archipelego (or add a custom MCP server with `https://archipelego.app/mcp`) |
 | Cursor | [One-click install](cursor://anysphere.cursor-deeplink/mcp/install?name=archipelego&config=eyJ1cmwiOiJodHRwczovL2FyY2hpcGVsZWdvLmFwcC9tY3AifQ%3D%3D), or copy `cursor/` to `~/.cursor/plugins/local/archipelego/` |
-| Google Antigravity | `agy plugin install https://github.com/yannickhuchard/archipelego-plugins` |
+| Google Antigravity | Clone this repository, then `agy plugin install ./antigravity` in it |
 
 Full guide: https://archipelego.app/docs/en/user/ai-plugins.html
 

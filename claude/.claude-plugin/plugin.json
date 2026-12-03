@@ -1,6 +1,6 @@
 {
   "name": "archipelego",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard. Claude adds blocks, connections, post-its and feature stories while the room watches.",
   "author": {
     "name": "Yannick Huchard",

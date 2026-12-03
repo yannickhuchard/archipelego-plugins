@@ -3,7 +3,7 @@
 [Archipelego](https://archipelego.app) is a live whiteboard for software architecture workshops. This plugin connects Claude to it, so Claude can draft an architecture on a board, review it with post-its, tell a feature story step by step and run the workshop timer, while everyone in the room watches the changes appear under Claude's name.
 
 It works in Claude Code, Claude Cowork and claude.ai. It contains:
-- the remote MCP server `https://archipelego.app/mcp` (17 tools, 4 prompts, an inline board map), including `plan_build`, which turns a board into a build pack for AI coding agents, and `export_architecture` / `import_architecture`, which keep the architecture in Git as FINOS CALM (with C4 and ArchiMate exports);
+- the remote MCP server `https://archipelego.app/mcp` (18 tools, 4 prompts, an inline board map), including `plan_build`, which turns a board into a build pack for AI coding agents, and `export_architecture` / `import_architecture`, which keep the architecture in Git as FINOS CALM (with C4 and ArchiMate exports);
 - the `archipelego` skill, which teaches Claude how to build a board in a few batched calls.
 
 ## Install

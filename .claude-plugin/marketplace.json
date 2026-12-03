@@ -7,7 +7,7 @@
       "name": "archipelego",
       "source": "./claude",
       "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard.",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "category": "design",
       "homepage": "https://archipelego.app"
     }

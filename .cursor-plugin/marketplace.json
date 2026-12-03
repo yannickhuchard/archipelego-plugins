@@ -6,9 +6,7 @@
     {
       "name": "archipelego",
       "source": "./cursor",
-      "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard.",
-      "category": "integrations",
-      "tags": ["architecture", "diagrams", "whiteboard", "mcp"]
+      "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard."
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
   "name": "archipelego",
   "displayName": "Archipelego",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard, from the agent chat.",
   "author": {
     "name": "Yannick Huchard",

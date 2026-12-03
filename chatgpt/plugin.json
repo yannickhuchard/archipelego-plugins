@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "archipelego",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "description": "Draw, review and narrate software architectures on a live Archipelego whiteboard.",
   "author": { "name": "Yannick Huchard", "email": "contact@archipelego.app", "url": "https://archipelego.app" },
   "homepage": "https://archipelego.app",
@@ -12,10 +12,10 @@
       "interface": {
         "displayName": "Archipelego",
         "shortDescription": "Live architecture whiteboard",
-        "longDescription": "Archipelego is a live whiteboard for software architecture workshops. With it, ChatGPT works on your boards as one more participant, and everyone in the room sees each change at once.\n\nWhat you can ask:\n- Draft an architecture from a description: personas, applications, AI agents, APIs, data stores and infrastructure, each placed in its layer, then connected.\n- Read a board and see it as a small map, with a button that opens it in Archipelego.\n- Review a board for risks, gaps and single points of failure, with the findings pinned as post-its on the blocks they concern.\n- Tell a feature step by step over the blocks it crosses.\n- Facilitate a workshop: start a timer, park a question, lock the map.\n\nWho it is for: architects, tech leads, product teams and consultants who sketch and discuss systems together.\n\nHow access works: the first time, Archipelego opens in your browser and you choose which boards ChatGPT may use, and whether it may only read them or also edit them. You can disconnect it from any board in the board's Share sheet. No account and no API key are needed.\n\nLimits: boards are architecture maps, not freehand drawings or images. A call changes at most 200 items. A locked map refuses changes to blocks and connections. Removing anything asks for your confirmation.",
+        "longDescription": "Archipelego is a live whiteboard for software architecture workshops. With it, ChatGPT works on your boards on your behalf, and everyone in the room sees each change at once, signed with your name and ChatGPT's.\n\nWhat you can ask:\n- Draft an architecture from a description: personas, applications, AI agents, APIs, data stores and infrastructure, each placed in its layer, then connected.\n- Read a board and see it as a small map, with a button that opens it in Archipelego.\n- Review a board for risks, gaps and single points of failure, with the findings pinned as post-its on the blocks they concern.\n- Tell a feature step by step over the blocks it crosses.\n- Facilitate a workshop: start a timer, park a question, lock the map.\n- Turn a board into a build pack: the plan, infrastructure as code and open questions a coding agent needs to build it.\n- Keep the architecture as code: export a board as FINOS CALM, C4 or ArchiMate, and read it back after showing what would change.\n\nWho it is for: architects, tech leads, product teams and consultants who sketch and discuss systems together.\n\nHow access works: the first time, Archipelego opens in your browser and you choose which boards ChatGPT may use, and whether it may only read them or also edit them. You can disconnect it from any board in the board's Share sheet. No account and no API key are needed.\n\nLimits: boards are architecture maps, not freehand drawings or images. A call changes at most 200 items. A locked map refuses changes to blocks and connections. Removing anything asks for your confirmation.",
         "developerName": "Yannick Huchard",
         "category": "Developer Tools",
-        "capabilities": ["Read boards", "Draft architectures", "Connect blocks", "Pin review post-its", "Tell feature stories", "Run workshop rituals"],
+        "capabilities": ["Read boards", "Draft architectures", "Connect blocks", "Pin review post-its", "Tell feature stories", "Run workshop rituals", "Plan the build", "Export and import architecture as code"],
         "websiteURL": "https://archipelego.app",
         "supportURL": "https://archipelego.app/docs/en/user/ai-plugins.html#support",
         "privacyPolicyURL": "https://archipelego.app/legal",
@@ -84,7 +84,7 @@
       },
       "publication": {
         "countries": [],
-        "release_notes": "First release: read, draft, review and narrate Archipelego architecture boards from ChatGPT, with an inline board map."
+        "release_notes": "New: build packs for coding agents, and architecture as code (FINOS CALM, C4, ArchiMate). ChatGPT now shows in rooms as acting for the person who connected it."
       }
     }
   }
